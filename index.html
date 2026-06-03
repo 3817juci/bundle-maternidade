@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bundle Maternidade — Laço Vivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pessego:      #F5C4B3;
+  --creme:        #FAECE7;
+  --ambar:        #FAC775;
+  --creme-ambar:  #FAEEDA;
+  --terra:        #712B13;
+  --terra-vivo:   #F0997B;
+  --branco:       #FFF8F4;
+  --cinza:        #3D2016;
+  --cinza-l:      #A07060;
+  --terra-mid:    #8B3520;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--branco);
+  color: var(--cinza);
+  overflow-x: hidden;
+}
+
+/* ── HERO ──────────────────────────────────────────────────────────────── */
+.hero {
+  background: var(--terra);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 24px 72px;
+  text-align: center;
+}
+.hero::before {
+  content:'';
+  position:absolute; top:-180px; right:-180px;
+  width:520px; height:520px; border-radius:50%;
+  background: var(--terra-mid); opacity:0.7;
+  pointer-events:none;
+}
+.hero::after {
+  content:'';
+  position:absolute; bottom:-120px; left:-120px;
+  width:360px; height:360px; border-radius:50%;
+  background: #5A1F0E; opacity:0.6;
+  pointer-events:none;
+}
+.hero-inner { position:relative; z-index:2; max-width:720px; margin:0 auto; }
+
+.hero-tag {
+  display:inline-block;
+  background: var(--ambar);
+  color: var(--terra);
+  font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  padding:6px 18px; border-radius:50px;
+  margin-bottom:28px;
+  animation: fadeDown 0.6s ease both;
+}
+.hero h1 {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(40px,6vw,72px);
+  font-weight:700;
+  color: var(--branco);
+  line-height:1.05;
+  margin-bottom:16px;
+  animation: fadeDown 0.7s ease 0.1s both;
+}
+.hero h1 em { font-style:italic; color:var(--pessego); }
+.hero-sub {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:clamp(18px,2.5vw,24px);
+  color:var(--pessego);
+  line-height:1.5;
+  margin-bottom:40px;
+  animation: fadeDown 0.7s ease 0.2s both;
+}
+.hero-books {
+  display:flex; justify-content:center; gap:16px; flex-wrap:wrap;
+  margin-bottom:40px;
+  animation: fadeDown 0.7s ease 0.3s both;
+}
+.hero-book-pill {
+  background: rgba(255,248,244,0.12);
+  border: 1px solid rgba(245,196,179,0.3);
+  color: var(--pessego);
+  font-size:13px; font-weight:500;
+  padding:8px 18px; border-radius:50px;
+}
+.hero-price-block {
+  animation: fadeDown 0.7s ease 0.4s both;
+}
+.hero-de {
+  font-size:14px; color:var(--pessego); opacity:0.6;
+  text-decoration:line-through; margin-bottom:4px;
+}
+.hero-price {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(48px,7vw,80px);
+  font-weight:700;
+  color:var(--ambar);
+  line-height:1;
+  margin-bottom:6px;
+}
+.hero-price sup { font-size:0.4em; vertical-align:super; }
+.hero-price-note { font-size:12px; color:var(--pessego); opacity:0.7; margin-bottom:32px; }
+
+.btn-cta {
+  display:inline-block;
+  background: var(--terra-vivo);
+  color: var(--terra);
+  font-family:'DM Sans', sans-serif;
+  font-size:15px; font-weight:700;
+  letter-spacing:1px; text-transform:uppercase;
+  padding:18px 52px; border-radius:50px;
+  text-decoration:none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 30px rgba(240,153,123,0.35);
+}
+.btn-cta:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(240,153,123,0.45); }
+
+.hero-guarantee {
+  margin-top:20px;
+  font-size:12px; color:var(--pessego); opacity:0.6;
+}
+
+/* ── PARA QUEM ─────────────────────────────────────────────────────────── */
+.section { padding:72px 24px; }
+.section-inner { max-width:860px; margin:0 auto; }
+
+.eyebrow {
+  font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase;
+  color:var(--terra-vivo); margin-bottom:14px;
+}
+.section-title {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(28px,4vw,44px);
+  font-weight:700;
+  color:var(--terra);
+  line-height:1.15;
+  margin-bottom:20px;
+}
+.section-title em { font-style:italic; color:var(--terra-vivo); }
+
+.pq-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap:16px;
+  margin-top:36px;
+}
+.pq-card {
+  background:var(--creme);
+  border-radius:12px;
+  padding:24px;
+  border-left:4px solid var(--terra-vivo);
+  opacity:0;
+  transform:translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.pq-card.visible { opacity:1; transform:translateY(0); }
+.pq-card p { font-size:15px; line-height:1.65; color:var(--cinza); }
+.pq-card p::before { content:'"'; font-family:'Playfair Display',serif; font-size:28px; color:var(--terra-vivo); line-height:0; vertical-align:-10px; margin-right:4px; }
+
+/* ── LIVROS ────────────────────────────────────────────────────────────── */
+.books-section { background:var(--creme); padding:72px 24px; }
+.books-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap:28px;
+  margin-top:48px;
+}
+.book-card {
+  background:var(--branco);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 4px 24px rgba(113,43,19,0.08);
+  opacity:0; transform:translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s;
+}
+.book-card:hover { box-shadow:0 8px 40px rgba(113,43,19,0.14); transform:translateY(-3px); }
+.book-card.visible { opacity:1; transform:translateY(0); }
+.book-card:hover.visible { transform:translateY(-3px); }
+
+.book-cover {
+  height:160px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.book-cover-1 { background: linear-gradient(135deg, var(--terra) 0%, var(--terra-mid) 100%); }
+.book-cover-2 { background: linear-gradient(135deg, #5A3020 0%, var(--terra) 100%); }
+.book-cover-3 { background: linear-gradient(135deg, var(--terra-mid) 0%, #9B4520 100%); }
+
+.book-cover::before {
+  content:'';
+  position:absolute; top:-40px; right:-40px;
+  width:160px; height:160px; border-radius:50%;
+  background:rgba(255,248,244,0.08);
+}
+.book-cover-mock {
+  width:80px; height:108px;
+  background:var(--creme);
+  border-radius:2px 8px 8px 2px;
+  box-shadow:-4px 4px 16px rgba(0,0,0,0.3);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:12px 10px; text-align:center;
+  position:relative;
+}
+.book-cover-mock::before {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0;
+  width:5px; border-radius:2px 0 0 2px;
+}
+.book-card:nth-child(1) .book-cover-mock::before { background:var(--terra-vivo); }
+.book-card:nth-child(2) .book-cover-mock::before { background:var(--ambar); }
+.book-card:nth-child(3) .book-cover-mock::before { background:var(--pessego); }
+.mock-top-bar { width:100%; height:2px; border-radius:1px; margin-bottom:8px; }
+.book-card:nth-child(1) .mock-top-bar { background:var(--terra-vivo); }
+.book-card:nth-child(2) .mock-top-bar { background:var(--ambar); }
+.book-card:nth-child(3) .mock-top-bar { background:var(--pessego); }
+.mock-title { font-family:'Playfair Display',serif; font-size:9px; font-weight:700; color:var(--terra); line-height:1.2; margin-bottom:6px; }
+.mock-pages { font-size:8px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-top:6px; }
+.book-card:nth-child(1) .mock-pages { color:var(--terra-vivo); }
+.book-card:nth-child(2) .mock-pages { color:var(--ambar); }
+.book-card:nth-child(3) .mock-pages { color:var(--pessego); }
+
+.book-body { padding:24px; }
+.book-num { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--terra-vivo); margin-bottom:8px; }
+.book-title { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--terra); line-height:1.2; margin-bottom:10px; }
+.book-desc { font-size:14px; color:var(--cinza-l); line-height:1.65; margin-bottom:16px; }
+.book-topics { list-style:none; }
+.book-topics li {
+  font-size:13px; color:var(--cinza); line-height:1.5;
+  padding:4px 0 4px 18px; position:relative;
+  border-bottom:1px solid var(--creme);
+}
+.book-topics li::before {
+  content:''; position:absolute; left:0; top:50%; transform:translateY(-50%);
+  width:7px; height:7px; border-radius:50%; background:var(--terra-vivo);
+}
+
+/* ── BÔNUS ─────────────────────────────────────────────────────────────── */
+.bonus-section { padding:72px 24px; background:var(--branco); }
+.bonus-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap:20px;
+  margin-top:40px;
+}
+.bonus-card {
+  border:1.5px solid var(--pessego);
+  border-radius:14px;
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+  opacity:0; transform:translateY(20px);
+  transition:opacity 0.5s ease, transform 0.5s ease;
+}
+.bonus-card.visible { opacity:1; transform:translateY(0); }
+.bonus-card::before {
+  content:'';
+  position:absolute; top:-30px; right:-30px;
+  width:100px; height:100px; border-radius:50%;
+  background:var(--creme); opacity:0.5;
+}
+.bonus-badge {
+  display:inline-block;
+  background:var(--ambar); color:var(--terra);
+  font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  padding:4px 12px; border-radius:50px;
+  margin-bottom:14px;
+}
+.bonus-title { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--terra); margin-bottom:10px; line-height:1.2; }
+.bonus-desc { font-size:13.5px; color:var(--cinza-l); line-height:1.6; margin-bottom:12px; }
+.bonus-value { font-size:12px; font-weight:600; color:var(--terra-vivo); }
+.bonus-value span { text-decoration:line-through; opacity:0.6; }
+
+/* ── RESUMO DO BUNDLE ──────────────────────────────────────────────────── */
+.summary-section {
+  background:var(--terra);
+  padding:72px 24px;
+  position:relative;
+  overflow:hidden;
+}
+.summary-section::before {
+  content:'';
+  position:absolute; top:-200px; right:-200px;
+  width:500px; height:500px; border-radius:50%;
+  background:var(--terra-mid); opacity:0.5;
+}
+.summary-inner { position:relative; z-index:2; max-width:720px; margin:0 auto; text-align:center; }
+.summary-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,46px);
+  font-weight:700;
+  color:var(--branco);
+  line-height:1.1;
+  margin-bottom:12px;
+}
+.summary-title em { font-style:italic; color:var(--ambar); }
+.summary-sub { font-size:16px; color:var(--pessego); line-height:1.7; margin-bottom:44px; max-width:560px; margin-left:auto; margin-right:auto; }
+
+.summary-items {
+  display:flex; flex-direction:column; gap:10px;
+  max-width:520px; margin:0 auto 44px; text-align:left;
+}
+.summary-item {
+  display:flex; align-items:center; gap:14px;
+  background:rgba(255,248,244,0.08);
+  border:1px solid rgba(245,196,179,0.2);
+  border-radius:10px; padding:14px 18px;
+}
+.summary-item-check {
+  width:28px; height:28px; border-radius:50%;
+  background:var(--terra-vivo);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; font-size:13px; color:var(--terra);
+}
+.summary-item-text { font-size:14px; color:var(--pessego); line-height:1.4; }
+.summary-item-text strong { color:var(--branco); font-weight:600; display:block; }
+
+.summary-price-block { margin-bottom:32px; }
+.summary-de { font-size:14px; color:var(--pessego); opacity:0.5; text-decoration:line-through; margin-bottom:4px; }
+.summary-price {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,8vw,88px);
+  font-weight:700; color:var(--ambar);
+  line-height:1;
+}
+.summary-price sup { font-size:0.38em; vertical-align:super; }
+.summary-economy {
+  display:inline-block;
+  background:var(--ambar); color:var(--terra);
+  font-size:12px; font-weight:700; letter-spacing:2px;
+  padding:6px 16px; border-radius:50px; margin-top:10px;
+}
+.btn-cta-lg {
+  display:inline-block;
+  background:var(--terra-vivo);
+  color:var(--terra);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px; font-weight:700;
+  letter-spacing:1px; text-transform:uppercase;
+  padding:20px 60px; border-radius:50px;
+  text-decoration:none;
+  transition:transform 0.2s, box-shadow 0.2s;
+  box-shadow:0 10px 40px rgba(240,153,123,0.4);
+}
+.btn-cta-lg:hover { transform:translateY(-3px); box-shadow:0 14px 50px rgba(240,153,123,0.5); }
+.summary-note { font-size:12px; color:var(--pessego); opacity:0.5; margin-top:14px; }
+
+/* ── DEPOIMENTOS ───────────────────────────────────────────────────────── */
+.depo-section { padding:72px 24px; background:var(--creme-ambar); }
+.depo-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px; margin-top:40px;
+}
+.depo-card {
+  background:var(--branco); border-radius:14px; padding:28px;
+  box-shadow:0 2px 16px rgba(113,43,19,0.07);
+  opacity:0; transform:translateY(20px);
+  transition:opacity 0.5s ease, transform 0.5s ease;
+}
+.depo-card.visible { opacity:1; transform:translateY(0); }
+.depo-stars { color:var(--ambar); font-size:16px; margin-bottom:14px; letter-spacing:2px; }
+.depo-text {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:17px; color:var(--cinza); line-height:1.65;
+  margin-bottom:18px;
+}
+.depo-author { font-size:12px; font-weight:600; color:var(--cinza-l); letter-spacing:1px; text-transform:uppercase; }
+
+/* ── FAQ ───────────────────────────────────────────────────────────────── */
+.faq-section { padding:72px 24px; }
+.faq-list { max-width:680px; margin:40px auto 0; display:flex; flex-direction:column; gap:12px; }
+.faq-item { border:1px solid var(--pessego); border-radius:10px; overflow:hidden; }
+.faq-q {
+  padding:18px 22px;
+  font-weight:600; font-size:15px; color:var(--terra);
+  cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  background:var(--branco); user-select:none;
+}
+.faq-q:hover { background:var(--creme); }
+.faq-q .icon { font-size:18px; color:var(--terra-vivo); transition:transform 0.3s; }
+.faq-item.open .faq-q .icon { transform:rotate(45deg); }
+.faq-a {
+  max-height:0; overflow:hidden;
+  transition:max-height 0.4s ease, padding 0.3s;
+  font-size:14px; color:var(--cinza-l); line-height:1.7;
+  background:var(--creme);
+  padding:0 22px;
+}
+.faq-item.open .faq-a { max-height:200px; padding:16px 22px; }
+
+/* ── CTA FINAL ──────────────────────────────────────────────────────────── */
+.cta-final {
+  background:var(--creme);
+  padding:80px 24px;
+  text-align:center;
+}
+.cta-final-inner { max-width:620px; margin:0 auto; }
+.cta-final h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,46px);
+  font-weight:700; color:var(--terra);
+  line-height:1.15; margin-bottom:16px;
+}
+.cta-final h2 em { font-style:italic; color:var(--terra-vivo); }
+.cta-final p { font-size:16px; color:var(--cinza-l); line-height:1.7; margin-bottom:36px; }
+
+/* ── FOOTER ─────────────────────────────────────────────────────────────── */
+footer {
+  background:var(--terra);
+  padding:32px 24px;
+  text-align:center;
+}
+footer p { font-size:12px; color:var(--pessego); opacity:0.6; line-height:1.8; }
+footer a { color:var(--pessego); }
+
+/* ── DIVIDER ─────────────────────────────────────────────────────────────── */
+.divider { width:60px; height:2px; background:var(--ambar); margin:0 auto 14px; }
+
+/* ── ANIMATIONS ──────────────────────────────────────────────────────────── */
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── MOBILE ──────────────────────────────────────────────────────────────── */
+@media(max-width:600px){
+  .hero { padding:60px 20px 56px; }
+  .books-grid { grid-template-columns:1fr; }
+  .btn-cta, .btn-cta-lg { padding:16px 36px; font-size:14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Bundle Maternidade</div>
+    <h1>Para a mãe que precisa<br>ser <em>vista</em> também.</h1>
+    <p class="hero-sub">
+      Três guias completos sobre pós-parto, autocuidado e saúde mental —<br>
+      para você atravessar a maternidade com mais informação e menos culpa.
+    </p>
+    <div class="hero-books">
+      <span class="hero-book-pill">Ainda Sou Eu</span>
+      <span class="hero-book-pill">Autocuidado para Mães</span>
+      <span class="hero-book-pill">Depressão Pós-Parto</span>
+    </div>
+    <div class="hero-price-block">
+      <div class="hero-de">De R$ 53,70</div>
+      <div class="hero-price"><sup>R$</sup>34<sup>,90</sup></div>
+      <div class="hero-price-note">pagamento único · acesso imediato · download em PDF</div>
+    </div>
+    <a href="#comprar" class="btn-cta">Quero o Bundle Agora</a>
+    <p class="hero-guarantee">✓ Compra segura &nbsp;·&nbsp; ✓ Acesso imediato &nbsp;·&nbsp; ✓ 7 dias de garantia</p>
+  </div>
+</section>
+
+<!-- ── PARA QUEM ──────────────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="eyebrow">este bundle é para você se...</div>
+    <h2 class="section-title">Você se reconhece<br>em algum desses <em>momentos?</em></h2>
+    <div class="pq-grid">
+      <div class="pq-card">
+        <p>Você ama seu filho de um jeito que nunca sentiu antes — e ao mesmo tempo não se reconhece mais no espelho.</p>
+      </div>
+      <div class="pq-card">
+        <p>Você se sente culpada por querer um tempinho para você. Como se isso tornasse você uma mãe menos dedicada.</p>
+      </div>
+      <div class="pq-card">
+        <p>Você está exausta de um jeito diferente. Um cansaço que não passa com sono — que vai fundo.</p>
+      </div>
+      <div class="pq-card">
+        <p>Você já pensou "será que estou com depressão pós-parto?" e não sabe se o que sente é normal ou não.</p>
+      </div>
+      <div class="pq-card">
+        <p>Você coloca todo mundo na frente — o bebê, o parceiro, a casa — e você fica sempre para o final da fila.</p>
+      </div>
+      <div class="pq-card">
+        <p>Você quer ser uma boa mãe. E também quer continuar sendo você. E não sabe se isso é possível ao mesmo tempo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OS 3 GUIAS ────────────────────────────────────────────────────────── -->
+<section class="books-section">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <div class="eyebrow" style="text-align:center;">o que você recebe</div>
+      <h2 class="section-title" style="text-align:center;">3 guias feitos para<br><em>você</em> — não só para o bebê.</h2>
+    </div>
+    <div class="books-grid">
+
+      <!-- Livro 1 -->
+      <div class="book-card">
+        <div class="book-cover book-cover-1">
+          <div class="book-cover-mock">
+            <div class="mock-top-bar"></div>
+            <div class="mock-title">Ainda<br>Sou Eu</div>
+            <div class="mock-pages">12 págs</div>
+          </div>
+        </div>
+        <div class="book-body">
+          <div class="book-num">Guia 01</div>
+          <div class="book-title">Ainda Sou Eu</div>
+          <div class="book-desc">Para a mãe que sente que perdeu um pouco de si mesma e quer se reencontrar — sem culpa.</div>
+          <ul class="book-topics">
+            <li>O que é identidade materna e como ela muda</li>
+            <li>O conceito de matrescence explicado com cuidado</li>
+            <li>Como manter o contato com quem você é</li>
+            <li>Reflexões e perguntas para se reconectar</li>
+            <li>Como o casal atravessa essa transformação junto</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Livro 2 -->
+      <div class="book-card">
+        <div class="book-cover book-cover-2">
+          <div class="book-cover-mock">
+            <div class="mock-top-bar"></div>
+            <div class="mock-title">Você<br>Também<br>Importa</div>
+            <div class="mock-pages">14 págs</div>
+          </div>
+        </div>
+        <div class="book-body">
+          <div class="book-num">Guia 02</div>
+          <div class="book-title">Autocuidado para Mães</div>
+          <div class="book-desc">Autocuidado físico e emocional de verdade — não o da lista impossível, mas o que cabe na sua vida.</div>
+          <ul class="book-topics">
+            <li>Autocuidado físico: corpo, sono e alimentação</li>
+            <li>Estratégias reais para noites com sono fragmentado</li>
+            <li>Como gerenciar a culpa materna com ciência</li>
+            <li>Pedindo e aceitando ajuda sem culpa</li>
+            <li>Práticas de 1, 10 e 20 minutos para o dia a dia</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Livro 3 -->
+      <div class="book-card">
+        <div class="book-cover book-cover-3">
+          <div class="book-cover-mock">
+            <div class="mock-top-bar"></div>
+            <div class="mock-title">Quando a<br>Alegria<br>Não Vem</div>
+            <div class="mock-pages">15 págs</div>
+          </div>
+        </div>
+        <div class="book-body">
+          <div class="book-num">Guia 03</div>
+          <div class="book-title">Depressão Pós-Parto</div>
+          <div class="book-desc">Um guia acolhedor e baseado em evidências para entender, identificar e buscar ajuda com coragem.</div>
+          <ul class="book-topics">
+            <li>Baby blues x DPP: a diferença que importa</li>
+            <li>Sintomas, fatores de risco e o que acontece no corpo</li>
+            <li>Escala de Edimburgo completa para triagem</li>
+            <li>Tratamento: o que funciona e como buscar</li>
+            <li>Como a família pode ajudar de verdade</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── BÔNUS ──────────────────────────────────────────────────────────────── -->
+<section class="bonus-section">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <div class="eyebrow" style="text-align:center;">incluído no bundle</div>
+      <h2 class="section-title" style="text-align:center;">+ 3 bônus práticos<br><em>gratuitos</em></h2>
+      <p style="font-size:15px;color:var(--cinza-l);margin-top:8px;margin-bottom:0;">Para imprimir, colar na geladeira e ter sempre à mão.</p>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 1</div>
+        <div class="bonus-title">Cartão de Emergência</div>
+        <div class="bonus-desc">SAMU, Bombeiros, CVV + campos para pediatra, hospital, familiares e parceiro. Uma página para plastificar.</div>
+        <div class="bonus-value">Valor: <span>R$ 9,90</span> · Grátis no bundle</div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 2</div>
+        <div class="bonus-title">Checklist da Bolsa do Bebê</div>
+        <div class="bonus-desc">35 itens organizados em 5 categorias — incluindo uma categoria especial de itens para a mãe.</div>
+        <div class="bonus-value">Valor: <span>R$ 9,90</span> · Grátis no bundle</div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 3</div>
+        <div class="bonus-title">Tabela de Febre por Idade</div>
+        <div class="bonus-desc">O que fazer em cada temperatura, por faixa etária, com tabela de antitérmicos e sinais de alerta. Baseado na SBP 2023.</div>
+        <div class="bonus-value">Valor: <span>R$ 9,90</span> · Grátis no bundle</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESUMO + CTA ───────────────────────────────────────────────────────── -->
+<section class="summary-section" id="comprar">
+  <div class="summary-inner">
+    <div class="eyebrow" style="color:var(--ambar);text-align:center;">tudo que você leva</div>
+    <h2 class="summary-title">O Bundle Maternidade<br>completo por <em>R$ 34,90</em></h2>
+    <p class="summary-sub">Uma coleção completa para atravessar a maternidade com mais informação, mais acolhimento e menos culpa.</p>
+
+    <div class="summary-items">
+      <div class="summary-item">
+        <div class="summary-item-check">✓</div>
+        <div class="summary-item-text"><strong>Ainda Sou Eu (12 páginas)</strong>Identidade materna e reconexão consigo mesma</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-check">✓</div>
+        <div class="summary-item-text"><strong>Autocuidado para Mães (14 páginas)</strong>Físico, emocional e prático — para caber na sua vida real</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-check">✓</div>
+        <div class="summary-item-text"><strong>Depressão Pós-Parto (15 páginas)</strong>Com Escala de Edimburgo e guia de onde buscar ajuda</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-check">+</div>
+        <div class="summary-item-text"><strong>Bônus 1 — Cartão de Emergência</strong>SAMU, Bombeiros, CVV e seus contatos pessoais</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-check">+</div>
+        <div class="summary-item-text"><strong>Bônus 2 — Checklist da Bolsa</strong>35 itens para nunca sair sem o essencial</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-check">+</div>
+        <div class="summary-item-text"><strong>Bônus 3 — Tabela de Febre</strong>Por idade, com antitérmicos e sinais de alerta</div>
+      </div>
+    </div>
+
+    <div class="summary-price-block">
+      <div class="summary-de">De R$ 53,70</div>
+      <div class="summary-price"><sup>R$</sup>34<sup>,90</sup></div>
+      <div class="summary-economy">Você economiza R$ 18,80 — 35% off</div>
+    </div>
+
+    <a href="#" class="btn-cta-lg">Comprar Agora com Segurança</a>
+    <p class="summary-note">Pagamento seguro via Kiwify · Cartão, Pix ou boleto · Acesso imediato após confirmação</p>
+    <p class="summary-note" style="margin-top:8px;">7 dias de garantia — se não gostar, devolvemos 100% do valor.</p>
+  </div>
+</section>
+
+<!-- ── DEPOIMENTOS ───────────────────────────────────────────────────────── -->
+<section class="depo-section">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <div class="eyebrow" style="text-align:center;">o que as mães dizem</div>
+      <h2 class="section-title" style="text-align:center;">Palavras de quem<br>já <em>leu</em> e sentiu</h2>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"Finalmente alguém falando sobre o que acontece com a mãe depois que o bebê nasce. O guia 'Ainda Sou Eu' me fez chorar de alívio."</p>
+        <div class="depo-author">Camila R. · mãe de 5 meses</div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"A Tabela de Febre salvou minha sanidade numa madrugada. Tudo claro, direto, sem me deixar em pânico."</p>
+        <div class="depo-author">Fernanda L. · mãe de 8 meses</div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"Eu não sabia que o que eu sentia tinha nome — matrescence. Ler isso mudou completamente a forma como eu olho para mim mesma."</p>
+        <div class="depo-author">Juliana M. · mãe de 3 meses</div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--cinza-l);margin-top:24px;font-style:italic;">* Depoimentos ilustrativos baseados em experiências reais de mães.</p>
+  </div>
+</section>
+
+<!-- ── FAQ ───────────────────────────────────────────────────────────────── -->
+<section class="faq-section">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <div class="eyebrow" style="text-align:center;">dúvidas frequentes</div>
+      <h2 class="section-title" style="text-align:center;">Perguntas que<br>as mães <em>fazem</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Como recebo os materiais após a compra? <span class="icon">+</span></div>
+        <div class="faq-a">Imediatamente após a confirmação do pagamento, você recebe um e-mail com o link para baixar todos os PDFs. O acesso é vitalício — você pode baixar quando quiser.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Os guias substituem o acompanhamento médico? <span class="icon">+</span></div>
+        <div class="faq-a">Não. Todos os guias são materiais educativos baseados em evidências. Eles complementam — mas não substituem — o acompanhamento do pediatra, médico ou psicólogo. Em caso de dúvida, sempre consulte um profissional.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Posso imprimir os materiais? <span class="icon">+</span></div>
+        <div class="faq-a">Sim! Todos os PDFs foram criados para funcionar bem impressos e em tela. Os bônus foram especialmente pensados para serem impressos e colados em local visível na sua casa.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Existe garantia? <span class="icon">+</span></div>
+        <div class="faq-a">Sim. Você tem 7 dias a partir da compra para pedir o reembolso completo, sem burocracia e sem precisar explicar o motivo. Basta entrar em contato pelo Instagram @lacovivo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Para que fase da maternidade é indicado? <span class="icon">+</span></div>
+        <div class="faq-a">O Bundle Maternidade foi pensado para ser atemporal — serve para mães no puerperio imediato (0-3 meses), no primeiro ano ou em qualquer fase dos primeiros anos. O conteúdo sobre identidade, autocuidado e saúde mental é relevante em qualquer momento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ─────────────────────────────────────────────────────────── -->
+<section class="cta-final">
+  <div class="cta-final-inner">
+    <div class="divider"></div>
+    <h2>Você cuida de todo mundo.<br>Que tal cuidar de <em>você</em> também?</h2>
+    <p>Informação que acolhe. Conteúdo que respeita a sua inteligência. Um investimento que vai muito além do preço.</p>
+    <a href="#comprar" class="btn-cta-lg" style="background:var(--terra);color:var(--branco);">Quero o Bundle por R$ 34,90</a>
+    <p style="font-size:12px;color:var(--cinza-l);margin-top:16px;">7 dias de garantia · Acesso imediato · Pagamento seguro</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer>
+  <p>
+    <strong style="color:var(--pessego);font-family:'Playfair Display',serif;font-size:16px;">Laço Vivo</strong><br>
+    @lacovivo · maternidade com acolhimento e informação de verdade<br><br>
+    Este material é de caráter educativo e não substitui acompanhamento médico ou psicológico.<br>
+    Em caso de crise: CVV 188, 24 horas, gratuito.
+  </p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.pq-card, .book-card, .bonus-card, .depo-card')
+  .forEach(el => obs.observe(el));
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
